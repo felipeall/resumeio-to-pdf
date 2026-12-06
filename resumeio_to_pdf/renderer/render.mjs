@@ -89,6 +89,9 @@ Object.assign(context, {
   performance,
   crypto: globalThis.crypto ?? webcrypto,
   webpackChunk_rio_web_worker: [],
+  // A real worker scope always has an onmessage property. Newer workers assign it as a bare
+  // identifier in strict mode, which throws a ReferenceError unless the global already exists.
+  onmessage: null,
 });
 context.self = context;
 
